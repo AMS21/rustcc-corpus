@@ -186,8 +186,8 @@ _RNvCs2T6H2GzxC1H_10rustc_hash10hash_bytesCseUk5IIw60Cm_13rustcc_parser:
   271|  4.12k|            s0 ^= u64::from_le_bytes(bytes[0..8].try_into().unwrap());
   272|  4.12k|            s1 ^= u64::from_le_bytes(bytes[len - 8..].try_into().unwrap());
   273|  24.9k|        } else if len >= 4 {
-  274|  9.47k|            s0 ^= u32::from_le_bytes(bytes[0..4].try_into().unwrap()) as u64;
-  275|  9.47k|            s1 ^= u32::from_le_bytes(bytes[len - 4..].try_into().unwrap()) as u64;
+  274|  9.46k|            s0 ^= u32::from_le_bytes(bytes[0..4].try_into().unwrap()) as u64;
+  275|  9.46k|            s1 ^= u32::from_le_bytes(bytes[len - 4..].try_into().unwrap()) as u64;
   276|  15.4k|        } else if len > 0 {
   277|  15.4k|            let lo = bytes[0];
   278|  15.4k|            let mid = bytes[len / 2];
@@ -198,7 +198,7 @@ _RNvCs2T6H2GzxC1H_10rustc_hash10hash_bytesCseUk5IIw60Cm_13rustcc_parser:
   283|       |    } else {
   284|       |        // Handle bulk (can partially overlap with suffix).
   285|  2.10k|        let mut bulk = &bytes[..(len - 1)];
-  286|  5.99k|        while let Some((chunk, rest)) = bulk.split_first_chunk::<16>() {
+  286|  5.98k|        while let Some((chunk, rest)) = bulk.split_first_chunk::<16>() {
   287|  3.88k|            let x = u64::from_le_bytes((&chunk[..8]).try_into().unwrap());
   288|  3.88k|            let y = u64::from_le_bytes((&chunk[8..]).try_into().unwrap());
   289|  3.88k|
@@ -275,9 +275,9 @@ _RNvCs2T6H2GzxC1H_10rustc_hash12multiply_mixCseUk5IIw60Cm_13rustcc_parser:
   248|       |    }
   249|  35.0k|}
 _RNvMs_Cs2T6H2GzxC1H_10rustc_hashNtB4_8FxHasher11add_to_hashCseUk5IIw60Cm_13rustcc_parser:
-   97|  62.3k|    fn add_to_hash(&mut self, i: usize) {
-   98|  62.3k|        self.hash = self.hash.wrapping_add(i).wrapping_mul(K);
-   99|  62.3k|    }
+   97|  62.2k|    fn add_to_hash(&mut self, i: usize) {
+   98|  62.2k|        self.hash = self.hash.wrapping_add(i).wrapping_mul(K);
+   99|  62.2k|    }
 _RNvXs0_Cs2T6H2GzxC1H_10rustc_hashNtB5_8FxHasherNtNtCs6SNw0SRvItZ_4core4hash6Hasher5writeCseUk5IIw60Cm_13rustcc_parser:
   104|  31.1k|    fn write(&mut self, bytes: &[u8]) {
   105|       |        // Compress the byte string to a single u64 and add to our hash.
@@ -319,30 +319,30 @@ _RNvXs0_Cs2T6H2GzxC1H_10rustc_hashNtB5_8FxHasherNtNtCs6SNw0SRvItZ_4core4hash6Has
   128|       |        self.add_to_hash((i >> 32) as usize);
   129|  31.1k|    }
 _RNvCs2T6H2GzxC1H_10rustc_hash10hash_bytesCsiE0vAjFaDkM_14rustcc_codegen:
-  263|  6.97k|fn hash_bytes(bytes: &[u8]) -> u64 {
-  264|  6.97k|    let len = bytes.len();
-  265|  6.97k|    let mut s0 = SEED1;
-  266|  6.97k|    let mut s1 = SEED2;
+  263|  6.96k|fn hash_bytes(bytes: &[u8]) -> u64 {
+  264|  6.96k|    let len = bytes.len();
+  265|  6.96k|    let mut s0 = SEED1;
+  266|  6.96k|    let mut s1 = SEED2;
   267|       |
-  268|  6.97k|    if len <= 16 {
+  268|  6.96k|    if len <= 16 {
   269|       |        // XOR the input into s0, s1.
-  270|  6.09k|        if len >= 8 {
+  270|  6.08k|        if len >= 8 {
   271|  1.51k|            s0 ^= u64::from_le_bytes(bytes[0..8].try_into().unwrap());
   272|  1.51k|            s1 ^= u64::from_le_bytes(bytes[len - 8..].try_into().unwrap());
   273|  4.57k|        } else if len >= 4 {
   274|  1.52k|            s0 ^= u32::from_le_bytes(bytes[0..4].try_into().unwrap()) as u64;
   275|  1.52k|            s1 ^= u32::from_le_bytes(bytes[len - 4..].try_into().unwrap()) as u64;
-  276|  3.05k|        } else if len > 0 {
-  277|  3.05k|            let lo = bytes[0];
-  278|  3.05k|            let mid = bytes[len / 2];
-  279|  3.05k|            let hi = bytes[len - 1];
-  280|  3.05k|            s0 ^= lo as u64;
-  281|  3.05k|            s1 ^= ((hi as u64) << 8) | mid as u64;
-  282|  3.05k|        }
+  276|  3.04k|        } else if len > 0 {
+  277|  3.04k|            let lo = bytes[0];
+  278|  3.04k|            let mid = bytes[len / 2];
+  279|  3.04k|            let hi = bytes[len - 1];
+  280|  3.04k|            s0 ^= lo as u64;
+  281|  3.04k|            s1 ^= ((hi as u64) << 8) | mid as u64;
+  282|  3.04k|        }
   283|       |    } else {
   284|       |        // Handle bulk (can partially overlap with suffix).
-  285|    873|        let mut bulk = &bytes[..(len - 1)];
-  286|  3.13k|        while let Some((chunk, rest)) = bulk.split_first_chunk::<16>() {
+  285|    871|        let mut bulk = &bytes[..(len - 1)];
+  286|  3.12k|        while let Some((chunk, rest)) = bulk.split_first_chunk::<16>() {
   287|  2.25k|            let x = u64::from_le_bytes((&chunk[..8]).try_into().unwrap());
   288|  2.25k|            let y = u64::from_le_bytes((&chunk[8..]).try_into().unwrap());
   289|  2.25k|
@@ -358,15 +358,15 @@ _RNvCs2T6H2GzxC1H_10rustc_hash10hash_bytesCsiE0vAjFaDkM_14rustcc_codegen:
   299|  2.25k|            bulk = rest;
   300|  2.25k|        }
   301|       |
-  302|    873|        let suffix = &bytes[len - 16..];
-  303|    873|        s0 ^= u64::from_le_bytes(suffix[0..8].try_into().unwrap());
-  304|    873|        s1 ^= u64::from_le_bytes(suffix[8..16].try_into().unwrap());
+  302|    871|        let suffix = &bytes[len - 16..];
+  303|    871|        s0 ^= u64::from_le_bytes(suffix[0..8].try_into().unwrap());
+  304|    871|        s1 ^= u64::from_le_bytes(suffix[8..16].try_into().unwrap());
   305|       |    }
   306|       |
-  307|  6.97k|    multiply_mix(s0, s1) ^ (len as u64)
-  308|  6.97k|}
+  307|  6.96k|    multiply_mix(s0, s1) ^ (len as u64)
+  308|  6.96k|}
 _RNvCs2T6H2GzxC1H_10rustc_hash12multiply_mixCsiE0vAjFaDkM_14rustcc_codegen:
-  198|  9.22k|fn multiply_mix(x: u64, y: u64) -> u64 {
+  198|  9.21k|fn multiply_mix(x: u64, y: u64) -> u64 {
   199|       |    // The following code path is only fast if 64-bit to 128-bit widening
   200|       |    // multiplication is supported by the architecture. Most 64-bit
   201|       |    // architectures except SPARC64 and Wasm64 support it. However, the target
@@ -375,7 +375,7 @@ _RNvCs2T6H2GzxC1H_10rustc_hash12multiply_mixCsiE0vAjFaDkM_14rustcc_codegen:
   204|       |    // on AArch64 and x86-64. WebAssembly (regardless of pointer width) supports
   205|       |    // 64-bit to 128-bit widening multiplication with the `wide-arithmetic`
   206|       |    // proposal.
-  207|  9.22k|    if cfg!(any(
+  207|  9.21k|    if cfg!(any(
   208|       |        all(
   209|       |            target_pointer_width = "64",
   210|       |            not(any(target_arch = "sparc64", target_arch = "wasm64")),
@@ -386,15 +386,15 @@ _RNvCs2T6H2GzxC1H_10rustc_hash12multiply_mixCsiE0vAjFaDkM_14rustcc_codegen:
   215|       |    )) {
   216|       |        // We compute the full u64 x u64 -> u128 product, this is a single mul
   217|       |        // instruction on x86-64, one mul plus one mulhi on ARM64.
-  218|  9.22k|        let full = (x as u128).wrapping_mul(y as u128);
-  219|  9.22k|        let lo = full as u64;
-  220|  9.22k|        let hi = (full >> 64) as u64;
+  218|  9.21k|        let full = (x as u128).wrapping_mul(y as u128);
+  219|  9.21k|        let lo = full as u64;
+  220|  9.21k|        let hi = (full >> 64) as u64;
   221|       |
   222|       |        // The middle bits of the full product fluctuate the most with small
   223|       |        // changes in the input. This is the top bits of lo and the bottom bits
   224|       |        // of hi. We can thus make the entire output fluctuate with small
   225|       |        // changes to the input by XOR'ing these two halves.
-  226|  9.22k|        lo ^ hi
+  226|  9.21k|        lo ^ hi
   227|       |
   228|       |        // Unfortunately both 2^64 + 1 and 2^64 - 1 have small prime factors,
   229|       |        // otherwise combining with + or - could result in a really strong hash, as:
@@ -417,18 +417,18 @@ _RNvCs2T6H2GzxC1H_10rustc_hash12multiply_mixCsiE0vAjFaDkM_14rustcc_codegen:
   246|       |        // product of one combine with the lower bits of the other.
   247|      0|        afull ^ bfull.rotate_right(32)
   248|       |    }
-  249|  9.22k|}
+  249|  9.21k|}
 _RNvMs_Cs2T6H2GzxC1H_10rustc_hashNtB4_8FxHasher11add_to_hashCsiE0vAjFaDkM_14rustcc_codegen:
    97|  13.9k|    fn add_to_hash(&mut self, i: usize) {
    98|  13.9k|        self.hash = self.hash.wrapping_add(i).wrapping_mul(K);
    99|  13.9k|    }
 _RNvXs0_Cs2T6H2GzxC1H_10rustc_hashNtB5_8FxHasherNtNtCs6SNw0SRvItZ_4core4hash6Hasher5writeCsiE0vAjFaDkM_14rustcc_codegen:
-  104|  6.97k|    fn write(&mut self, bytes: &[u8]) {
+  104|  6.96k|    fn write(&mut self, bytes: &[u8]) {
   105|       |        // Compress the byte string to a single u64 and add to our hash.
-  106|  6.97k|        self.write_u64(hash_bytes(bytes));
-  107|  6.97k|    }
+  106|  6.96k|        self.write_u64(hash_bytes(bytes));
+  107|  6.96k|    }
 _RNvXs0_Cs2T6H2GzxC1H_10rustc_hashNtB5_8FxHasherNtNtCs6SNw0SRvItZ_4core4hash6Hasher6finishCsiE0vAjFaDkM_14rustcc_codegen:
-  166|  6.97k|    fn finish(&self) -> u64 {
+  166|  6.96k|    fn finish(&self) -> u64 {
   167|       |        // Since we used a multiplicative hash our top bits have the most
   168|       |        // entropy (with the top bit having the most, decreasing as you go).
   169|       |        // As most hash table implementations (including hashbrown) compute
@@ -443,7 +443,7 @@ _RNvXs0_Cs2T6H2GzxC1H_10rustc_hashNtB5_8FxHasherNtNtCs6SNw0SRvItZ_4core4hash6Has
   178|       |        #[cfg(target_pointer_width = "32")]
   179|       |        const ROTATE: u32 = 15;
   180|       |
-  181|  6.97k|        self.hash.rotate_left(ROTATE) as u64
+  181|  6.96k|        self.hash.rotate_left(ROTATE) as u64
   182|       |
   183|       |        // A bit reversal would be even better, except hashbrown also expects
   184|       |        // good entropy in the top 7 bits and a bit reverse would fill those
@@ -451,25 +451,25 @@ _RNvXs0_Cs2T6H2GzxC1H_10rustc_hashNtB5_8FxHasherNtNtCs6SNw0SRvItZ_4core4hash6Has
   186|       |        // on x86-64. A byte reversal is relatively fast, but still has a 2
   187|       |        // cycle latency on x86-64 compared to the 1 cycle latency of a rotate.
   188|       |        // It also suffers from the hashbrown-top-7-bit-issue.
-  189|  6.97k|    }
+  189|  6.96k|    }
 _RNvXs0_Cs2T6H2GzxC1H_10rustc_hashNtB5_8FxHasherNtNtCs6SNw0SRvItZ_4core4hash6Hasher8write_u8CsiE0vAjFaDkM_14rustcc_codegen:
-  110|  6.97k|    fn write_u8(&mut self, i: u8) {
-  111|  6.97k|        self.add_to_hash(i as usize);
-  112|  6.97k|    }
+  110|  6.96k|    fn write_u8(&mut self, i: u8) {
+  111|  6.96k|        self.add_to_hash(i as usize);
+  112|  6.96k|    }
 _RNvXs0_Cs2T6H2GzxC1H_10rustc_hashNtB5_8FxHasherNtNtCs6SNw0SRvItZ_4core4hash6Hasher9write_u64CsiE0vAjFaDkM_14rustcc_codegen:
-  125|  6.97k|    fn write_u64(&mut self, i: u64) {
-  126|  6.97k|        self.add_to_hash(i as usize);
+  125|  6.96k|    fn write_u64(&mut self, i: u64) {
+  126|  6.96k|        self.add_to_hash(i as usize);
   127|       |        #[cfg(target_pointer_width = "32")]
   128|       |        self.add_to_hash((i >> 32) as usize);
-  129|  6.97k|    }
+  129|  6.96k|    }
 _RNvMCs2T6H2GzxC1H_10rustc_hashNtB2_8FxHasher7default:
-   90|  38.1k|    pub const fn default() -> FxHasher {
-   91|  38.1k|        FxHasher { hash: 0 }
-   92|  38.1k|    }
+   90|  38.0k|    pub const fn default() -> FxHasher {
+   91|  38.0k|        FxHasher { hash: 0 }
+   92|  38.0k|    }
 _RNvXs1_Cs2T6H2GzxC1H_10rustc_hashNtB5_13FxBuildHasherNtNtCs6SNw0SRvItZ_4core4hash11BuildHasher12build_hasher:
-  324|  38.1k|    fn build_hasher(&self) -> FxHasher {
-  325|  38.1k|        FxHasher::default()
-  326|  38.1k|    }
+  324|  38.0k|    fn build_hasher(&self) -> FxHasher {
+  325|  38.0k|        FxHasher::default()
+  326|  38.0k|    }
 
 _RNvNtCs55SRwvMOcDF_9siphasher6common9u8to64_leCscd8wWNyadi1_12rustcc_lexer:
    44|  35.7k|pub unsafe fn u8to64_le(buf: &[u8], start: usize, len: usize) -> u64 {
@@ -477,13 +477,13 @@ _RNvNtCs55SRwvMOcDF_9siphasher6common9u8to64_leCscd8wWNyadi1_12rustcc_lexer:
    46|  35.7k|    let mut i = 0;
    47|  35.7k|    let mut out = 0;
    48|  35.7k|    if i + 3 < len {
-   49|  7.33k|        out = load_int_le!(buf, start + i, u32) as u64;
-   50|  7.33k|        i += 4;
+   49|  7.31k|        out = load_int_le!(buf, start + i, u32) as u64;
+   50|  7.31k|        i += 4;
    51|  28.4k|    }
    52|  35.7k|    if i + 1 < len {
    53|  15.5k|        out |= (load_int_le!(buf, start + i, u16) as u64) << (i * 8);
    54|  15.5k|        i += 2;
-   55|  20.1k|    }
+   55|  20.2k|    }
    56|  35.7k|    if i < len {
    57|  25.7k|        out |= (*buf.get_unchecked(start + i) as u64) << (i * 8);
    58|  25.7k|        i += 1;
@@ -593,14 +593,14 @@ _RNvXsd_NtCs55SRwvMOcDF_9siphasher6sip128INtB5_6HasherNtB5_11Sip13RoundsENtNtCs6
   555|  35.7k|        let left = len & 0x7;
   556|       |
   557|  35.7k|        let mut i = needed;
-  558|  42.9k|        while i < len - left {
-  559|  7.13k|            let mi = unsafe { load_int_le!(msg, i, u64) };
+  558|  42.8k|        while i < len - left {
+  559|  7.12k|            let mi = unsafe { load_int_le!(msg, i, u64) };
   560|       |
-  561|  7.13k|            self.state.v3 ^= mi;
-  562|  7.13k|            S::c_rounds(&mut self.state);
-  563|  7.13k|            self.state.v0 ^= mi;
+  561|  7.12k|            self.state.v3 ^= mi;
+  562|  7.12k|            S::c_rounds(&mut self.state);
+  563|  7.12k|            self.state.v0 ^= mi;
   564|       |
-  565|  7.13k|            i += 8;
+  565|  7.12k|            i += 8;
   566|       |        }
   567|       |
   568|  35.7k|        self.tail = unsafe { u8to64_le(msg, i, left) };
@@ -640,12 +640,12 @@ _RNvMs8_NtCs55SRwvMOcDF_9siphasher6sip128INtB5_6HasherNtB5_11Sip13RoundsE5resetB
   301|  35.7k|    }
 
 _RNCNkNvCsfqDCOlkMcCO_12fuzz_compile7CODEGEN00B5_:
-   90|    723|                    |init| {
+   90|    721|                    |init| {
    91|       |                        #[thread_local]
    92|       |                        static VAL: $crate::thread::local_impl::LazyStorage<$t, ()>
    93|       |                            = $crate::thread::local_impl::LazyStorage::new();
-   94|    723|                        VAL.get_or_init(init, __init)
-   95|    723|                    }
+   94|    721|                        VAL.get_or_init(init, __init)
+   95|    721|                    }
 _RNvNvCsfqDCOlkMcCO_12fuzz_compile7CODEGEN6___initB3_:
    83|      1|        fn __init() -> $t {
    84|       |            $init
@@ -734,7 +734,7 @@ _RNvMNtCseJJ9TiFtr4Y_10rustcc_ast15binary_operatorNtB2_14BinaryOperator15diagnos
   141|      0|            Self::BitwiseLeftShift => "bitwise left shift",
   142|    223|            Self::BitwiseLeftShiftAssign => "bitwise left shift assign",
   143|      0|            Self::BitwiseRightShift => "bitwise right shift",
-  144|    281|            Self::BitwiseRightShiftAssign => "bitwise right shift assign",
+  144|    280|            Self::BitwiseRightShiftAssign => "bitwise right shift assign",
   145|      0|            Self::BitwiseAnd => "bitwise and",
   146|    260|            Self::BitwiseAndAssign => "bitwise and assign",
   147|      0|            Self::BitwiseXor => "bitwise xor",
@@ -743,7 +743,7 @@ _RNvMNtCseJJ9TiFtr4Y_10rustcc_ast15binary_operatorNtB2_14BinaryOperator15diagnos
   150|    199|            Self::BitwiseOrAssign => "bitwise or assign",
   151|      0|            Self::LogicalAnd => "logical and",
   152|      0|            Self::LogicalOr => "logical or",
-  153|    561|            Self::Assignment => "assignment",
+  153|    560|            Self::Assignment => "assignment",
   154|      0|            Self::Equals => "equals",
   155|      0|            Self::NotEquals => "not equals",
   156|      0|            Self::LessThan => "less than",
@@ -771,17 +771,17 @@ _RNvMNtCseJJ9TiFtr4Y_10rustcc_ast15binary_operatorNtB2_14BinaryOperator15require
   126|  38.2k|    }
 
 _RNvMNtCseJJ9TiFtr4Y_10rustcc_ast11declarationNtB2_11Declaration3new:
-   14|  6.84k|    pub const fn new(
-   15|  6.84k|        name: String,
-   16|  6.84k|        initializer: Option<Expression<'a>>,
-   17|  6.84k|        range: SourceRange<'a>,
-   18|  6.84k|    ) -> Self {
-   19|  6.84k|        Self {
-   20|  6.84k|            name,
-   21|  6.84k|            initializer,
-   22|  6.84k|            range,
-   23|  6.84k|        }
-   24|  6.84k|    }
+   14|  6.83k|    pub const fn new(
+   15|  6.83k|        name: String,
+   16|  6.83k|        initializer: Option<Expression<'a>>,
+   17|  6.83k|        range: SourceRange<'a>,
+   18|  6.83k|    ) -> Self {
+   19|  6.83k|        Self {
+   20|  6.83k|            name,
+   21|  6.83k|            initializer,
+   22|  6.83k|            range,
+   23|  6.83k|        }
+   24|  6.83k|    }
 
 _RNvMNtCseJJ9TiFtr4Y_10rustcc_ast10expressionNtB2_10Expression12new_variable:
    79|  11.7k|    pub const fn new_variable(name: String, range: SourceRange<'a>) -> Self {
@@ -866,9 +866,9 @@ _RNvMNtCseJJ9TiFtr4Y_10rustcc_ast9statementNtB2_9Statement3new:
    21|  13.3k|        Self { kind, range }
    22|  13.3k|    }
 _RNvMNtCseJJ9TiFtr4Y_10rustcc_ast9statementNtB2_9Statement8new_null:
-   35|  5.45k|    pub const fn new_null(range: SourceRange<'a>) -> Self {
-   36|  5.45k|        Self::new(StatementKind::Null, range)
-   37|  5.45k|    }
+   35|  5.43k|    pub const fn new_null(range: SourceRange<'a>) -> Self {
+   36|  5.43k|        Self::new(StatementKind::Null, range)
+   37|  5.43k|    }
 
 _RNvMNtCseJJ9TiFtr4Y_10rustcc_ast16translation_unitNtB2_15TranslationUnit3new:
    12|  2.25k|    pub const fn new() -> Self {
@@ -916,15 +916,15 @@ _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen11logical_not:
   150|  1.01k|        self.builder.zero_extend(value, self.int32_type())
   151|  1.01k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen12reset_module:
-   76|    723|    pub fn reset_module(&mut self, file_path: &str) -> Result<(), CodegenError> {
+   76|    721|    pub fn reset_module(&mut self, file_path: &str) -> Result<(), CodegenError> {
    77|       |        // Create a fresh module within the existing context.
-   78|    723|        let new_module = LLVMModule::new_in_context(file_path, &self.context)
-   79|    723|            .ok_or(CodegenError::FailedModuleCreation)?;
+   78|    721|        let new_module = LLVMModule::new_in_context(file_path, &self.context)
+   79|    721|            .ok_or(CodegenError::FailedModuleCreation)?;
    80|       |        // Replace the module; old module will be disposed via Drop.
-   81|    723|        self.module = new_module;
-   82|    723|        self.symbol_table.borrow_mut().clear();
-   83|    723|        Ok(())
-   84|    723|    }
+   81|    721|        self.module = new_module;
+   82|    721|        self.symbol_table.borrow_mut().clear();
+   83|    721|        Ok(())
+   84|    721|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen13load_variable:
   154|  2.48k|    fn load_variable(&self, name: &str) -> LLVMValue {
   155|  2.48k|        let symbol_table = self.symbol_table.borrow();
@@ -944,51 +944,51 @@ _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen14store_variable:
   170|  2.34k|        self.builder.store(value, *ptr);
   171|  2.34k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen16codegen_function:
-  186|  1.82k|    fn codegen_function(&self, function: &FunctionDefinition) -> bool {
+  186|  1.81k|    fn codegen_function(&self, function: &FunctionDefinition) -> bool {
   187|       |        // Clear the symbol table for the new function scope
-  188|  1.82k|        self.symbol_table.borrow_mut().clear();
+  188|  1.81k|        self.symbol_table.borrow_mut().clear();
   189|       |
   190|       |        // Create the function type
-  191|  1.82k|        let function_type = function_type(self.int32_type());
+  191|  1.81k|        let function_type = function_type(self.int32_type());
   192|       |
   193|       |        // Create the function
-  194|  1.82k|        let llvm_function = self.function(&function.name, function_type);
+  194|  1.81k|        let llvm_function = self.function(&function.name, function_type);
   195|       |
   196|       |        // Create a basic block in the function and set our builder to generate
   197|       |        // code in it.
-  198|  1.82k|        self.function_basic_block("entry", llvm_function);
+  198|  1.81k|        self.function_basic_block("entry", llvm_function);
   199|       |
   200|       |        // Codegen the function body
-  201|  8.66k|        for statement in &function.body {
-  202|  6.90k|            if self.builder.has_insert_block_terminator() {
+  201|  8.63k|        for statement in &function.body {
+  202|  6.87k|            if self.builder.has_insert_block_terminator() {
   203|       |                // if the current block has a terminator, don't generate anything since it's
   204|       |                // unreachable
   205|       |                // TODO: Warn about unreachable code
   206|     66|                break;
-  207|  6.84k|            }
+  207|  6.81k|            }
   208|       |
-  209|  6.84k|            match statement {
-  210|  4.75k|                BlockItem::Statement(statement) => self.codegen_statement(statement),
-  211|  2.08k|                BlockItem::Declaration(declaration) => {
-  212|  2.08k|                    self.codegen_declaration(declaration);
-  213|  2.08k|                }
+  209|  6.81k|            match statement {
+  210|  4.73k|                BlockItem::Statement(statement) => self.codegen_statement(statement),
+  211|  2.07k|                BlockItem::Declaration(declaration) => {
+  212|  2.07k|                    self.codegen_declaration(declaration);
+  213|  2.07k|                }
   214|       |            }
   215|       |        }
   216|       |
   217|       |        // Check if the last block has a terminator
   218|       |        #[expect(clippy::expect_used)]
-  219|  1.82k|        let basic_block = self.builder.get_insert_block().expect("No insert block");
+  219|  1.81k|        let basic_block = self.builder.get_insert_block().expect("No insert block");
   220|       |
-  221|  1.82k|        if basic_block.terminator().is_none() {
+  221|  1.81k|        if basic_block.terminator().is_none() {
   222|       |            // TODO: What about void function
-  223|  1.74k|            if function.name == "main" {
+  223|  1.73k|            if function.name == "main" {
   224|    123|                // If main is missing a terminator add return 0
   225|    123|                let zero = self.const_int(0);
   226|    123|                self.builder.ret(zero);
-  227|  1.62k|            } else {
-  228|  1.62k|                // For all other functions add unreachable
-  229|  1.62k|                self.builder.unreachable();
-  230|  1.62k|            }
+  227|  1.61k|            } else {
+  228|  1.61k|                // For all other functions add unreachable
+  229|  1.61k|                self.builder.unreachable();
+  230|  1.61k|            }
   231|     79|        }
   232|       |
   233|       |        // Verify generated function and when fuzzing abort on failure
@@ -1001,16 +1001,16 @@ _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen16codegen_function:
   240|       |            return false;
   241|       |        }
   242|       |        #[cfg(fuzzing)]
-  243|  1.82k|        let _ = verify_function(
-  244|  1.82k|            llvm_function,
-  245|  1.82k|            LLVMVerifierFailureAction::LLVMAbortProcessAction,
-  246|  1.82k|        );
+  243|  1.81k|        let _ = verify_function(
+  244|  1.81k|            llvm_function,
+  245|  1.81k|            LLVMVerifierFailureAction::LLVMAbortProcessAction,
+  246|  1.81k|        );
   247|       |
-  248|  1.82k|        true
-  249|  1.82k|    }
+  248|  1.81k|        true
+  249|  1.81k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen17codegen_statement:
-  251|  4.75k|    fn codegen_statement(&self, statement: &Statement) {
-  252|  4.75k|        match &statement.kind {
+  251|  4.73k|    fn codegen_statement(&self, statement: &Statement) {
+  252|  4.73k|        match &statement.kind {
   253|     79|            StatementKind::Return(expression) => {
   254|     79|                let value = self.codegen_expression(expression);
   255|     79|
@@ -1019,11 +1019,11 @@ _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen17codegen_statement:
   258|  1.56k|            StatementKind::Expression(expression) => {
   259|  1.56k|                self.codegen_expression(expression);
   260|  1.56k|            }
-  261|  3.11k|            StatementKind::Null => {
-  262|  3.11k|                // Literally nothing todo
-  263|  3.11k|            }
+  261|  3.09k|            StatementKind::Null => {
+  262|  3.09k|                // Literally nothing todo
+  263|  3.09k|            }
   264|       |        }
-  265|  4.75k|    }
+  265|  4.73k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen18codegen_binary_add:
   348|    615|    fn codegen_binary_add(&self, left: &Expression, right: &Expression) -> LLVMValue {
   349|    615|        let left_value = self.codegen_expression(left);
@@ -1051,40 +1051,40 @@ _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen18codegen_expression:
   295|       |        }
   296|  55.8k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen18new_stack_variable:
-  116|  2.08k|    fn new_stack_variable(&self, name: &str) -> LLVMValue {
-  117|  2.08k|        let ptr = self.builder.alloca(self.int32_type(), name);
-  118|  2.08k|        self.symbol_table.borrow_mut().insert(name.to_string(), ptr);
+  116|  2.07k|    fn new_stack_variable(&self, name: &str) -> LLVMValue {
+  117|  2.07k|        let ptr = self.builder.alloca(self.int32_type(), name);
+  118|  2.07k|        self.symbol_table.borrow_mut().insert(name.to_string(), ptr);
   119|       |
-  120|  2.08k|        ptr
-  121|  2.08k|    }
+  120|  2.07k|        ptr
+  121|  2.07k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen19codegen_declaration:
-  267|  2.08k|    fn codegen_declaration(&self, declaration: &Declaration) {
+  267|  2.07k|    fn codegen_declaration(&self, declaration: &Declaration) {
   268|       |        // Allocate space for the variable on the stack
-  269|  2.08k|        let ptr = self.new_stack_variable(&declaration.name);
+  269|  2.07k|        let ptr = self.new_stack_variable(&declaration.name);
   270|       |
   271|       |        // If the declaration has an initializer, codegen the initializer and store it
   272|       |        // in the variable
-  273|  2.08k|        if let Some(initializer) = &declaration.initializer {
+  273|  2.07k|        if let Some(initializer) = &declaration.initializer {
   274|    191|            let value = self.codegen_expression(initializer);
   275|    191|            self.builder.store(value, ptr);
-  276|  1.89k|        }
-  277|  2.08k|    }
+  276|  1.88k|        }
+  277|  2.07k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen20codegen_unary_negate:
   735|    435|    fn codegen_unary_negate(&self, expression: &Expression) -> LLVMValue {
   736|    435|        let value = self.codegen_expression(expression);
   737|    435|        self.negate(value)
   738|    435|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen20function_basic_block:
-  104|  1.82k|    fn function_basic_block(&self, name: &str, function: LLVMFunctionValue) -> LLVMBasicBlock {
-  105|  1.82k|        let basic_block = self
-  106|  1.82k|            .context
-  107|  1.82k|            .create_basic_block_for_function(&function, name);
+  104|  1.81k|    fn function_basic_block(&self, name: &str, function: LLVMFunctionValue) -> LLVMBasicBlock {
+  105|  1.81k|        let basic_block = self
+  106|  1.81k|            .context
+  107|  1.81k|            .create_basic_block_for_function(&function, name);
   108|       |
   109|       |        // Move the builder to the end of the basic block
-  110|  1.82k|        self.builder.position_at_end(basic_block);
+  110|  1.81k|        self.builder.position_at_end(basic_block);
   111|       |
-  112|  1.82k|        basic_block
-  113|  1.82k|    }
+  112|  1.81k|        basic_block
+  113|  1.81k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen20get_current_function:
   125|  16.9k|    fn get_current_function(&self) -> LLVMFunctionValue {
   126|  16.9k|        self.builder
@@ -1192,7 +1192,7 @@ _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen24codegen_binary_operation:
   330|    198|            NotEquals => self.codegen_binary_not_equals(left, right),
   331|    448|            LessThan => self.codegen_binary_less_than(left, right),
   332|    389|            LessThanOrEqual => self.codegen_binary_less_than_or_equal(left, right),
-  333|    491|            GreaterThan => self.codegen_binary_greater_than(left, right),
+  333|    490|            GreaterThan => self.codegen_binary_greater_than(left, right),
   334|    388|            GreaterThanOrEqual => self.codegen_binary_greater_than_or_equal(left, right),
   335|    194|            AddAssign => self.codegen_binary_add_assign(left, right),
   336|     71|            SubtractAssign => self.codegen_binary_subtract_assign(left, right),
@@ -1407,15 +1407,15 @@ _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen26codegen_binary_logical_and:
   491|  15.6k|        phi.value()
   492|  15.6k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen27codegen_binary_greater_than:
-  615|    491|    fn codegen_binary_greater_than(&self, left: &Expression, right: &Expression) -> LLVMValue {
-  616|    491|        let left_value = self.codegen_expression(left);
-  617|    491|        let right_value = self.codegen_expression(right);
+  615|    490|    fn codegen_binary_greater_than(&self, left: &Expression, right: &Expression) -> LLVMValue {
+  616|    490|        let left_value = self.codegen_expression(left);
+  617|    490|        let right_value = self.codegen_expression(right);
   618|       |
-  619|    491|        let value = self
-  620|    491|            .builder
-  621|    491|            .integer_signed_greater_than(left_value, right_value);
-  622|    491|        self.builder.zero_extend(value, self.int32_type())
-  623|    491|    }
+  619|    490|        let value = self
+  620|    490|            .builder
+  621|    490|            .integer_signed_greater_than(left_value, right_value);
+  622|    490|        self.builder.zero_extend(value, self.int32_type())
+  623|    490|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen28codegen_binary_divide_assign:
   656|     66|    fn codegen_binary_divide_assign(&self, left: &Expression, right: &Expression) -> LLVMValue {
   657|     66|        let divide = self.codegen_binary_divide(left, right);
@@ -1630,20 +1630,20 @@ _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen6negate:
   135|    435|        self.builder.negate(value)
   136|    435|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen7codegen:
-  174|    723|    pub fn codegen(&self, translation_unit: &TranslationUnit) -> bool {
+  174|    721|    pub fn codegen(&self, translation_unit: &TranslationUnit) -> bool {
   175|       |        // Codegen all functions
-  176|  2.54k|        for function in &translation_unit.function {
-  177|  1.82k|            if !self.codegen_function(function) {
+  176|  2.53k|        for function in &translation_unit.function {
+  177|  1.81k|            if !self.codegen_function(function) {
   178|      0|                return false;
-  179|  1.82k|            }
+  179|  1.81k|            }
   180|       |        }
   181|       |
-  182|    723|        true
-  183|    723|    }
+  182|    721|        true
+  183|    721|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen8function:
-  100|  1.82k|    fn function(&self, function_name: &str, function_type: LLVMFunctionType) -> LLVMFunctionValue {
-  101|  1.82k|        self.module.add_function(function_name, function_type)
-  102|  1.82k|    }
+  100|  1.81k|    fn function(&self, function_name: &str, function_type: LLVMFunctionType) -> LLVMFunctionValue {
+  101|  1.81k|        self.module.add_function(function_name, function_type)
+  102|  1.81k|    }
 _RNvMs0_CsiE0vAjFaDkM_14rustcc_codegenNtB5_7Codegen9const_int:
    96|  78.2k|    fn const_int(&self, value: u32) -> LLVMValue {
    97|  78.2k|        self.int32_type().constant_integer(u64::from(value), false)
@@ -1697,19 +1697,19 @@ _RINvMNtCs8M5Rv1KGodh_17rustcc_diagnostic10diagnosticNtB3_10Diagnostic3newNtNtCs
   106|  7.23k|        }
   107|  7.23k|    }
 _RINvMNtCs8M5Rv1KGodh_17rustcc_diagnostic10diagnosticNtB3_10Diagnostic3newNtNtCs1YLgngGn3zl_13rustcc_source15source_location14SourceLocationReECscd8wWNyadi1_12rustcc_lexer:
-   95|  9.15k|    pub fn new<R: Into<SourceRange<'a>>, S: Into<String>>(
-   96|  9.15k|        id: DiagnosticId,
-   97|  9.15k|        source_range: R,
-   98|  9.15k|        message: S,
-   99|  9.15k|    ) -> Self {
-  100|  9.15k|        Self {
-  101|  9.15k|            id,
-  102|  9.15k|            level: id.level(),
-  103|  9.15k|            source_range: source_range.into(),
-  104|  9.15k|            message: message.into(),
-  105|  9.15k|            notes: Vec::new(),
-  106|  9.15k|        }
-  107|  9.15k|    }
+   95|  9.10k|    pub fn new<R: Into<SourceRange<'a>>, S: Into<String>>(
+   96|  9.10k|        id: DiagnosticId,
+   97|  9.10k|        source_range: R,
+   98|  9.10k|        message: S,
+   99|  9.10k|    ) -> Self {
+  100|  9.10k|        Self {
+  101|  9.10k|            id,
+  102|  9.10k|            level: id.level(),
+  103|  9.10k|            source_range: source_range.into(),
+  104|  9.10k|            message: message.into(),
+  105|  9.10k|            notes: Vec::new(),
+  106|  9.10k|        }
+  107|  9.10k|    }
 _RNvMNtCs8M5Rv1KGodh_17rustcc_diagnostic10diagnosticNtB2_10Diagnostic10is_warning:
   115|   129k|    pub const fn is_warning(&self) -> bool {
   116|   129k|        matches!(self.level, DiagnosticLevel::Warning)
@@ -1799,7 +1799,7 @@ _RNvMNtCs8M5Rv1KGodh_17rustcc_diagnostic17diagnostic_engineNtB2_16DiagnosticEngi
    47|   129k|        }
    48|       |
    49|   129k|        if diagnostic.is_warning() {
-   50|  8.83k|            self.number_of_warnings += 1;
+   50|  8.78k|            self.number_of_warnings += 1;
    51|   120k|        }
    52|       |
    53|   129k|        self.consumer.report(diagnostic);
@@ -1814,25 +1814,25 @@ _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer16current_location:
   111|   443k|        SourceLocation::new(self.source_file, self.index, self.line, self.column)
   112|   443k|    }
 _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer17consume_character:
-  100|   391k|    fn consume_character(&mut self) {
+  100|   390k|    fn consume_character(&mut self) {
   101|       |        // Get current character
   102|       |        #[expect(clippy::unwrap_used)]
-  103|   391k|        let current_character = self.peek_next().unwrap();
+  103|   390k|        let current_character = self.peek_next().unwrap();
   104|       |
-  105|   391k|        self.column += 1;
-  106|   391k|        self.index += current_character.len_utf8();
-  107|   391k|    }
+  105|   390k|        self.column += 1;
+  106|   390k|        self.index += current_character.len_utf8();
+  107|   390k|    }
 _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer21advance_state_machine:
-  138|   421k|    fn advance_state_machine(&mut self) {
-  139|   421k|        match self.state {
+  138|   420k|    fn advance_state_machine(&mut self) {
+  139|   420k|        match self.state {
   140|   244k|            LexerState::Start => match self.peek_next() {
   141|       |                // Whitespaces and newlines
-  142|    636|                Some('\n') => {
-  143|    636|                    self.consume_character();
-  144|    636|
-  145|    636|                    self.line += 1;
-  146|    636|                    self.column = 1;
-  147|    636|                }
+  142|    633|                Some('\n') => {
+  143|    633|                    self.consume_character();
+  144|    633|
+  145|    633|                    self.line += 1;
+  146|    633|                    self.column = 1;
+  147|    633|                }
   148|   243k|                Some(character) if character.is_whitespace() => {
   149|  18.5k|                    self.consume_character();
   150|  18.5k|                }
@@ -1874,13 +1874,13 @@ _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer21advance_state_machine:
   186|  2.85k|                        .push_back(Token::new_left_brace(location));
   187|  2.85k|                    self.consume_character();
   188|  2.85k|                }
-  189|  2.45k|                Some('}') => {
-  190|  2.45k|                    let location = self.current_location();
-  191|  2.45k|
-  192|  2.45k|                    self.queued_tokens
-  193|  2.45k|                        .push_back(Token::new_right_brace(location));
-  194|  2.45k|                    self.consume_character();
-  195|  2.45k|                }
+  189|  2.48k|                Some('}') => {
+  190|  2.48k|                    let location = self.current_location();
+  191|  2.48k|
+  192|  2.48k|                    self.queued_tokens
+  193|  2.48k|                        .push_back(Token::new_right_brace(location));
+  194|  2.48k|                    self.consume_character();
+  195|  2.48k|                }
   196|  12.6k|                Some(';') => {
   197|  12.6k|                    let location = self.current_location();
   198|  12.6k|
@@ -1938,20 +1938,20 @@ _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer21advance_state_machine:
   250|  2.09k|                    self.state = LexerState::AfterCaret;
   251|  2.09k|                    self.consume_character();
   252|  2.09k|                }
-  253|  4.57k|                Some('<') => {
-  254|  4.57k|                    let location = self.current_location();
-  255|  4.57k|                    self.token_begin_location = location;
-  256|  4.57k|
-  257|  4.57k|                    self.state = LexerState::AfterLessThan;
-  258|  4.57k|                    self.consume_character();
-  259|  4.57k|                }
-  260|  4.52k|                Some('>') => {
-  261|  4.52k|                    let location = self.current_location();
-  262|  4.52k|                    self.token_begin_location = location;
-  263|  4.52k|
-  264|  4.52k|                    self.state = LexerState::AfterGreaterThan;
-  265|  4.52k|                    self.consume_character();
-  266|  4.52k|                }
+  253|  4.56k|                Some('<') => {
+  254|  4.56k|                    let location = self.current_location();
+  255|  4.56k|                    self.token_begin_location = location;
+  256|  4.56k|
+  257|  4.56k|                    self.state = LexerState::AfterLessThan;
+  258|  4.56k|                    self.consume_character();
+  259|  4.56k|                }
+  260|  4.51k|                Some('>') => {
+  261|  4.51k|                    let location = self.current_location();
+  262|  4.51k|                    self.token_begin_location = location;
+  263|  4.51k|
+  264|  4.51k|                    self.state = LexerState::AfterGreaterThan;
+  265|  4.51k|                    self.consume_character();
+  266|  4.51k|                }
   267|  5.61k|                Some('=') => {
   268|  5.61k|                    let location = self.current_location();
   269|  5.61k|                    self.token_begin_location = location;
@@ -1967,11 +1967,11 @@ _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer21advance_state_machine:
   279|  41.0k|                    self.consume_character();
   280|  41.0k|                }
   281|       |
-  282|  8.83k|                Some('\0') => {
-  283|  8.83k|                    self.diagnostic_here(DiagnosticId::NullCharacter, "null character ignored");
-  284|  8.83k|
-  285|  8.83k|                    self.consume_character();
-  286|  8.83k|                }
+  282|  8.78k|                Some('\0') => {
+  283|  8.78k|                    self.diagnostic_here(DiagnosticId::NullCharacter, "null character ignored");
+  284|  8.78k|
+  285|  8.78k|                    self.consume_character();
+  286|  8.78k|                }
   287|       |
   288|      0|                None => {}
   289|       |
@@ -1989,7 +1989,7 @@ _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer21advance_state_machine:
   301|       |            },
   302|       |
   303|       |            LexerState::Identifier => loop {
-  304|   179k|                match self.peek_next() {
+  304|   178k|                match self.peek_next() {
   305|   178k|                    Some(character) if character.is_ascii_alphanumeric() || character == '_' => {
   306|   143k|                        self.token_end_location = self.current_location();
   307|   143k|                        self.consume_character();
@@ -2357,41 +2357,41 @@ _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer21advance_state_machine:
   669|       |            },
   670|       |
   671|  4.50k|            LexerState::AfterGreaterThan => match self.peek_next() {
-  672|    876|                Some('=') => {
-  673|    876|                    let location =
-  674|    876|                        SourceRange::new(self.token_begin_location, self.current_location());
-  675|    876|
-  676|    876|                    self.consume_character();
-  677|    876|                    self.queued_tokens
-  678|    876|                        .push_back(Token::new_greater_than_equal(location));
-  679|    876|
-  680|    876|                    self.state = LexerState::Start;
-  681|    876|                }
+  672|    877|                Some('=') => {
+  673|    877|                    let location =
+  674|    877|                        SourceRange::new(self.token_begin_location, self.current_location());
+  675|    877|
+  676|    877|                    self.consume_character();
+  677|    877|                    self.queued_tokens
+  678|    877|                        .push_back(Token::new_greater_than_equal(location));
+  679|    877|
+  680|    877|                    self.state = LexerState::Start;
+  681|    877|                }
   682|  1.76k|                Some('>') => {
   683|  1.76k|                    self.token_end_location = self.current_location();
   684|  1.76k|                    self.consume_character();
   685|  1.76k|                    self.state = LexerState::AfterGreaterThanGreaterThan;
   686|  1.76k|                }
   687|       |
-  688|  1.86k|                _ => {
-  689|  1.86k|                    self.queued_tokens
-  690|  1.86k|                        .push_back(Token::new_greater_than(self.token_begin_location));
-  691|  1.86k|
-  692|  1.86k|                    self.state = LexerState::Start;
-  693|  1.86k|                }
+  688|  1.85k|                _ => {
+  689|  1.85k|                    self.queued_tokens
+  690|  1.85k|                        .push_back(Token::new_greater_than(self.token_begin_location));
+  691|  1.85k|
+  692|  1.85k|                    self.state = LexerState::Start;
+  693|  1.85k|                }
   694|       |            },
   695|       |
   696|  1.75k|            LexerState::AfterGreaterThanGreaterThan => match self.peek_next() {
-  697|    434|                Some('=') => {
-  698|    434|                    let location =
-  699|    434|                        SourceRange::new(self.token_begin_location, self.current_location());
-  700|    434|
-  701|    434|                    self.consume_character();
-  702|    434|                    self.queued_tokens
-  703|    434|                        .push_back(Token::new_greater_than_greater_than_equal(location));
-  704|    434|
-  705|    434|                    self.state = LexerState::Start;
-  706|    434|                }
+  697|    433|                Some('=') => {
+  698|    433|                    let location =
+  699|    433|                        SourceRange::new(self.token_begin_location, self.current_location());
+  700|    433|
+  701|    433|                    self.consume_character();
+  702|    433|                    self.queued_tokens
+  703|    433|                        .push_back(Token::new_greater_than_greater_than_equal(location));
+  704|    433|
+  705|    433|                    self.state = LexerState::Start;
+  706|    433|                }
   707|       |
   708|  1.32k|                _ => {
   709|  1.32k|                    let location =
@@ -2504,7 +2504,7 @@ _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer21advance_state_machine:
   816|  4.84k|                }
   817|       |            },
   818|       |        }
-  819|   421k|    }
+  819|   420k|    }
 _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer3new:
    66|  2.25k|    pub const fn new(
    67|  2.25k|        diagnostic_engine: Rc<RefCell<DiagnosticEngine>>,
@@ -2525,15 +2525,15 @@ _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer3new:
 _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer8tokenize:
    88|  2.25k|    pub fn tokenize(&'_ mut self) -> TokenList<'_> {
    89|   423k|        while !self.is_finished() {
-   90|   421k|            self.advance_state_machine();
-   91|   421k|        }
+   90|   420k|            self.advance_state_machine();
+   91|   420k|        }
    92|       |
    93|  2.25k|        self.queued_tokens.drain(..).collect()
    94|  2.25k|    }
 _RNvMCscd8wWNyadi1_12rustcc_lexerNtB2_5Lexer9peek_next:
-   96|   999k|    fn peek_next(&self) -> Option<char> {
-   97|   999k|        self.source_file.content[self.index..].chars().next()
-   98|   999k|    }
+   96|   998k|    fn peek_next(&self) -> Option<char> {
+   97|   998k|        self.source_file.content[self.index..].chars().next()
+   98|   998k|    }
 _RINvMCscd8wWNyadi1_12rustcc_lexerNtB3_5Lexer10diagnosticNtNtCshDtJu3Ru83O_5alloc6string6StringNtNtCs1YLgngGn3zl_13rustcc_source15source_location14SourceLocationEB3_:
   114|  7.23k|    fn diagnostic<S: Into<String>, R: Into<SourceRange<'a>>>(
   115|  7.23k|        &'_ self,
@@ -2557,16 +2557,16 @@ _RINvMCscd8wWNyadi1_12rustcc_lexerNtB3_5Lexer10diagnosticReNtNtCs1YLgngGn3zl_13r
   122|    420|        DiagnosticBuilder::new(self.diagnostic_engine.clone(), diagnostic)
   123|    420|    }
 _RINvMCscd8wWNyadi1_12rustcc_lexerNtB3_5Lexer10diagnosticReNtNtCs1YLgngGn3zl_13rustcc_source15source_location14SourceLocationEB3_:
-  114|  8.83k|    fn diagnostic<S: Into<String>, R: Into<SourceRange<'a>>>(
-  115|  8.83k|        &'_ self,
-  116|  8.83k|        id: DiagnosticId,
-  117|  8.83k|        source_range: R,
-  118|  8.83k|        message: S,
-  119|  8.83k|    ) -> DiagnosticBuilder<'_> {
-  120|  8.83k|        let diagnostic = Diagnostic::new(id, source_range, message);
+  114|  8.78k|    fn diagnostic<S: Into<String>, R: Into<SourceRange<'a>>>(
+  115|  8.78k|        &'_ self,
+  116|  8.78k|        id: DiagnosticId,
+  117|  8.78k|        source_range: R,
+  118|  8.78k|        message: S,
+  119|  8.78k|    ) -> DiagnosticBuilder<'_> {
+  120|  8.78k|        let diagnostic = Diagnostic::new(id, source_range, message);
   121|       |
-  122|  8.83k|        DiagnosticBuilder::new(self.diagnostic_engine.clone(), diagnostic)
-  123|  8.83k|    }
+  122|  8.78k|        DiagnosticBuilder::new(self.diagnostic_engine.clone(), diagnostic)
+  123|  8.78k|    }
 _RINvMCscd8wWNyadi1_12rustcc_lexerNtB3_5Lexer15diagnostic_hereNtNtCshDtJu3Ru83O_5alloc6string6StringEB3_:
   125|  7.23k|    fn diagnostic_here<S: Into<String>>(
   126|  7.23k|        &'_ self,
@@ -2578,15 +2578,15 @@ _RINvMCscd8wWNyadi1_12rustcc_lexerNtB3_5Lexer15diagnostic_hereNtNtCshDtJu3Ru83O_
   132|  7.23k|        self.diagnostic(id, location, message)
   133|  7.23k|    }
 _RINvMCscd8wWNyadi1_12rustcc_lexerNtB3_5Lexer15diagnostic_hereReEB3_:
-  125|  8.83k|    fn diagnostic_here<S: Into<String>>(
-  126|  8.83k|        &'_ self,
-  127|  8.83k|        id: DiagnosticId,
-  128|  8.83k|        message: S,
-  129|  8.83k|    ) -> DiagnosticBuilder<'_> {
-  130|  8.83k|        let location = self.current_location();
+  125|  8.78k|    fn diagnostic_here<S: Into<String>>(
+  126|  8.78k|        &'_ self,
+  127|  8.78k|        id: DiagnosticId,
+  128|  8.78k|        message: S,
+  129|  8.78k|    ) -> DiagnosticBuilder<'_> {
+  130|  8.78k|        let location = self.current_location();
   131|       |
-  132|  8.83k|        self.diagnostic(id, location, message)
-  133|  8.83k|    }
+  132|  8.78k|        self.diagnostic(id, location, message)
+  133|  8.78k|    }
 
 _RNvMNtCscd8wWNyadi1_12rustcc_lexer5tokenNtB2_5Token13is_identifier:
   333|  21.6k|    pub const fn is_identifier(&self) -> bool {
@@ -2789,15 +2789,15 @@ _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token15new_minus_minusNtNtCs1
   190|  1.32k|                        }
   191|  1.32k|                    }
 _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token15new_right_braceNtNtCs1YLgngGn3zl_13rustcc_source15source_location14SourceLocationEB8_:
-  183|  2.45k|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
-  184|  2.45k|                        let range = range.into();
-  185|  2.45k|                        debug_assert_eq!(range.source_text().unwrap_or(""), $sym_text);
+  183|  2.48k|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
+  184|  2.48k|                        let range = range.into();
+  185|  2.48k|                        debug_assert_eq!(range.source_text().unwrap_or(""), $sym_text);
   186|       |
-  187|  2.45k|                        Self {
-  188|  2.45k|                            kind: TokenKind::$sym_variant,
-  189|  2.45k|                            range,
-  190|  2.45k|                        }
-  191|  2.45k|                    }
+  187|  2.48k|                        Self {
+  188|  2.48k|                            kind: TokenKind::$sym_variant,
+  189|  2.48k|                            range,
+  190|  2.48k|                        }
+  191|  2.48k|                    }
 _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token15new_slash_equalNtNtCs1YLgngGn3zl_13rustcc_source12source_range11SourceRangeEB8_:
   183|    357|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
   184|    357|                        let range = range.into();
@@ -2809,15 +2809,15 @@ _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token15new_slash_equalNtNtCs1
   190|    357|                        }
   191|    357|                    }
 _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token16new_greater_thanNtNtCs1YLgngGn3zl_13rustcc_source15source_location14SourceLocationEB8_:
-  183|  1.86k|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
-  184|  1.86k|                        let range = range.into();
-  185|  1.86k|                        debug_assert_eq!(range.source_text().unwrap_or(""), $sym_text);
+  183|  1.85k|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
+  184|  1.85k|                        let range = range.into();
+  185|  1.85k|                        debug_assert_eq!(range.source_text().unwrap_or(""), $sym_text);
   186|       |
-  187|  1.86k|                        Self {
-  188|  1.86k|                            kind: TokenKind::$sym_variant,
-  189|  1.86k|                            range,
-  190|  1.86k|                        }
-  191|  1.86k|                    }
+  187|  1.85k|                        Self {
+  188|  1.85k|                            kind: TokenKind::$sym_variant,
+  189|  1.85k|                            range,
+  190|  1.85k|                        }
+  191|  1.85k|                    }
 _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token17new_equals_equalsNtNtCs1YLgngGn3zl_13rustcc_source12source_range11SourceRangeEB8_:
   183|    756|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
   184|    756|                        let range = range.into();
@@ -2886,15 +2886,15 @@ _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token21new_right_parenthesisN
   190|  3.20k|                        }
   191|  3.20k|                    }
 _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token22new_greater_than_equalNtNtCs1YLgngGn3zl_13rustcc_source12source_range11SourceRangeEB8_:
-  183|    876|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
-  184|    876|                        let range = range.into();
-  185|    876|                        debug_assert_eq!(range.source_text().unwrap_or(""), $sym_text);
+  183|    877|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
+  184|    877|                        let range = range.into();
+  185|    877|                        debug_assert_eq!(range.source_text().unwrap_or(""), $sym_text);
   186|       |
-  187|    876|                        Self {
-  188|    876|                            kind: TokenKind::$sym_variant,
-  189|    876|                            range,
-  190|    876|                        }
-  191|    876|                    }
+  187|    877|                        Self {
+  188|    877|                            kind: TokenKind::$sym_variant,
+  189|    877|                            range,
+  190|    877|                        }
+  191|    877|                    }
 _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token23new_ampersand_ampersandNtNtCs1YLgngGn3zl_13rustcc_source12source_range11SourceRangeEB8_:
   183|  16.2k|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
   184|  16.2k|                        let range = range.into();
@@ -2936,15 +2936,15 @@ _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token29new_less_than_less_tha
   190|    428|                        }
   191|    428|                    }
 _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token35new_greater_than_greater_than_equalNtNtCs1YLgngGn3zl_13rustcc_source12source_range11SourceRangeEB8_:
-  183|    434|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
-  184|    434|                        let range = range.into();
-  185|    434|                        debug_assert_eq!(range.source_text().unwrap_or(""), $sym_text);
+  183|    433|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
+  184|    433|                        let range = range.into();
+  185|    433|                        debug_assert_eq!(range.source_text().unwrap_or(""), $sym_text);
   186|       |
-  187|    434|                        Self {
-  188|    434|                            kind: TokenKind::$sym_variant,
-  189|    434|                            range,
-  190|    434|                        }
-  191|    434|                    }
+  187|    433|                        Self {
+  188|    433|                            kind: TokenKind::$sym_variant,
+  189|    433|                            range,
+  190|    433|                        }
+  191|    433|                    }
 _RINvMs1_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_5Token8new_bangNtNtCs1YLgngGn3zl_13rustcc_source15source_location14SourceLocationEB8_:
   183|  40.3k|                    pub fn [<new_ $sym_variant:snake>]<R: Into<SourceRange<'a>>>(range: R) -> Self {
   184|  40.3k|                        let range = range.into();
@@ -3029,10 +3029,10 @@ _RNCNvMs_NtCscd8wWNyadi1_12rustcc_lexer5tokenNtB6_9TokenKind15from_identifier0B8
    84|  22.0k|                    KEYWORDS.get(identifier).cloned().unwrap_or_else(|| Self::Identifier(identifier.to_string()))
 
 _RNvNtCsbiT0WZozoqk_11rustcc_llvm8analysis15verify_function:
-    5|  1.82k|pub fn verify_function(function: LLVMFunctionValue, action: LLVMVerifierFailureAction) -> bool {
+    5|  1.81k|pub fn verify_function(function: LLVMFunctionValue, action: LLVMVerifierFailureAction) -> bool {
     6|       |    // Safety: LLVMVerifyFunction is safe to call with valid parameters.
-    7|  1.82k|    unsafe { LLVMVerifyFunction(function.as_raw(), action) == 0 }
-    8|  1.82k|}
+    7|  1.81k|    unsafe { LLVMVerifyFunction(function.as_raw(), action) == 0 }
+    8|  1.81k|}
 
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm11basic_blockNtB2_14LLVMBasicBlock10get_parent:
    27|  16.9k|    pub fn get_parent(&self) -> Option<LLVMFunctionValue> {
@@ -3046,16 +3046,16 @@ _RNvMNtCsbiT0WZozoqk_11rustcc_llvm11basic_blockNtB2_14LLVMBasicBlock10get_parent
    35|       |        }
    36|  16.9k|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm11basic_blockNtB2_14LLVMBasicBlock10terminator:
-   39|  8.73k|    pub fn terminator(&self) -> Option<LLVMInstruction> {
+   39|  8.69k|    pub fn terminator(&self) -> Option<LLVMInstruction> {
    40|       |        // Safety: LLVMGetBasicBlockTerminator is safe to call with a valid
    41|       |        // LLVMBasicBlockRef.
-   42|  8.73k|        let terminator = unsafe { LLVMGetBasicBlockTerminator(self.as_raw()) };
-   43|  8.73k|        if terminator.is_null() {
-   44|  8.58k|            None
+   42|  8.69k|        let terminator = unsafe { LLVMGetBasicBlockTerminator(self.as_raw()) };
+   43|  8.69k|        if terminator.is_null() {
+   44|  8.55k|            None
    45|       |        } else {
    46|    145|            Some(LLVMInstruction::from_raw(terminator))
    47|       |        }
-   48|  8.73k|    }
+   48|  8.69k|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm11basic_blockNtB2_14LLVMBasicBlock6as_raw:
    21|   265k|    pub(crate) fn as_raw(&self) -> LLVMBasicBlockRef {
    22|   265k|        assert!(!self.0.is_null(), "LLVMBasicBlock contains null pointer");
@@ -3101,10 +3101,10 @@ _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder11bitwise_xor:
   208|       |        })
   209|    611|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder11unreachable:
-  365|  1.62k|    pub fn unreachable(&self) -> LLVMValue {
+  365|  1.61k|    pub fn unreachable(&self) -> LLVMValue {
   366|       |        // Safety: LLVMBuildUnreachable is safe to call with valid parameters.
-  367|  1.62k|        LLVMValue::from_raw(unsafe { LLVMBuildUnreachable(self.0) })
-  368|  1.62k|    }
+  367|  1.61k|        LLVMValue::from_raw(unsafe { LLVMBuildUnreachable(self.0) })
+  368|  1.61k|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder11zero_extend:
   314|  3.12k|    pub fn zero_extend(&self, value: LLVMValue, to_type: LLVMType) -> LLVMValue {
   315|  3.12k|        let name = to_cstring("zext");
@@ -3221,16 +3221,16 @@ _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder24integer_signed_les
   302|    448|        self.integer_compare(LLVMIntPredicate::LLVMIntSLT, lhs, rhs, &name)
   303|    448|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder27has_insert_block_terminator:
-   56|  6.90k|    pub fn has_insert_block_terminator(&self) -> bool {
-   57|  6.90k|        self.get_insert_block()
-   58|  6.90k|            .and_then(|basic_block| basic_block.terminator())
-   59|  6.90k|            .is_some()
-   60|  6.90k|    }
+   56|  6.87k|    pub fn has_insert_block_terminator(&self) -> bool {
+   57|  6.87k|        self.get_insert_block()
+   58|  6.87k|            .and_then(|basic_block| basic_block.terminator())
+   59|  6.87k|            .is_some()
+   60|  6.87k|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder27integer_signed_greater_than:
-  284|    491|    pub fn integer_signed_greater_than(&self, lhs: LLVMValue, rhs: LLVMValue) -> LLVMValue {
-  285|    491|        let name = to_cstring("icmp_sgt");
-  286|    491|        self.integer_compare(LLVMIntPredicate::LLVMIntSGT, lhs, rhs, &name)
-  287|    491|    }
+  284|    490|    pub fn integer_signed_greater_than(&self, lhs: LLVMValue, rhs: LLVMValue) -> LLVMValue {
+  285|    490|        let name = to_cstring("icmp_sgt");
+  286|    490|        self.integer_compare(LLVMIntPredicate::LLVMIntSGT, lhs, rhs, &name)
+  287|    490|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder30bitwise_arithmetic_right_shift:
   185|    465|    pub fn bitwise_arithmetic_right_shift(&self, left: LLVMValue, right: LLVMValue) -> LLVMValue {
   186|    465|        let name = to_cstring("ashr");
@@ -3281,11 +3281,11 @@ _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder5store:
    81|  2.53k|        LLVMValue::from_raw(unsafe { LLVMBuildStore(self.0, value.as_raw(), ptr.as_raw()) })
    82|  2.53k|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder6alloca:
-   68|  2.08k|    pub fn alloca(&self, typ: LLVMType, name: &str) -> LLVMValue {
-   69|  2.08k|        let name = to_cstring(name);
+   68|  2.07k|    pub fn alloca(&self, typ: LLVMType, name: &str) -> LLVMValue {
+   69|  2.07k|        let name = to_cstring(name);
    70|       |        // Safety: LLVMBuildAlloca is safe to call with valid parameters.
-   71|  2.08k|        LLVMValue::from_raw(unsafe { LLVMBuildAlloca(self.0, typ.as_raw(), name.as_ptr()) })
-   72|  2.08k|    }
+   71|  2.07k|        LLVMValue::from_raw(unsafe { LLVMBuildAlloca(self.0, typ.as_raw(), name.as_ptr()) })
+   72|  2.07k|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB2_11LLVMBuilder6negate:
    95|    435|    pub fn negate(&self, value: LLVMValue) -> LLVMValue {
    96|    435|        let name = to_cstring("neg");
@@ -3314,7 +3314,7 @@ _RNvXs_NtCsbiT0WZozoqk_11rustcc_llvm7builderNtB4_11LLVMBuilderNtNtNtCs6SNw0SRvIt
   374|      1|        unsafe { LLVMDisposeBuilder(self.0) };
   375|      1|    }
 _RNCNvMNtCsbiT0WZozoqk_11rustcc_llvm7builderNtB4_11LLVMBuilder27has_insert_block_terminator0B6_:
-   58|  6.90k|            .and_then(|basic_block| basic_block.terminator())
+   58|  6.87k|            .and_then(|basic_block| basic_block.terminator())
 
 _RINvMNtCsbiT0WZozoqk_11rustcc_llvm7contextNtB3_11LLVMContext18create_basic_blockReECsiE0vAjFaDkM_14rustcc_codegen:
    89|  67.8k|    pub fn create_basic_block<'a, S: Into<&'a str>>(&self, name: S) -> LLVMBasicBlock {
@@ -3323,17 +3323,17 @@ _RINvMNtCsbiT0WZozoqk_11rustcc_llvm7contextNtB3_11LLVMContext18create_basic_bloc
    92|  67.8k|        LLVMBasicBlock::from_raw(unsafe { LLVMCreateBasicBlockInContext(self.0, name.as_ptr()) })
    93|  67.8k|    }
 _RINvMNtCsbiT0WZozoqk_11rustcc_llvm7contextNtB3_11LLVMContext31create_basic_block_for_functionReECsiE0vAjFaDkM_14rustcc_codegen:
-   77|  1.82k|    pub fn create_basic_block_for_function<'a, S: Into<&'a str>>(
-   78|  1.82k|        &self,
-   79|  1.82k|        function: &LLVMFunctionValue,
-   80|  1.82k|        name: S,
-   81|  1.82k|    ) -> LLVMBasicBlock {
-   82|  1.82k|        let name = to_cstring(name.into());
+   77|  1.81k|    pub fn create_basic_block_for_function<'a, S: Into<&'a str>>(
+   78|  1.81k|        &self,
+   79|  1.81k|        function: &LLVMFunctionValue,
+   80|  1.81k|        name: S,
+   81|  1.81k|    ) -> LLVMBasicBlock {
+   82|  1.81k|        let name = to_cstring(name.into());
    83|       |        // Safety: LLVMAppendBasicBlockInContext is safe to call with valid parameters.
-   84|  1.82k|        LLVMBasicBlock::from_raw(unsafe {
-   85|  1.82k|            LLVMAppendBasicBlockInContext(self.0, function.as_raw(), name.as_ptr())
+   84|  1.81k|        LLVMBasicBlock::from_raw(unsafe {
+   85|  1.81k|            LLVMAppendBasicBlockInContext(self.0, function.as_raw(), name.as_ptr())
    86|       |        })
-   87|  1.82k|    }
+   87|  1.81k|    }
 _RNvXs_NtCsbiT0WZozoqk_11rustcc_llvm7contextNtB4_11LLVMContextNtNtNtCs6SNw0SRvItZ_4core3ops4drop4Drop4drop:
    97|      1|    fn drop(&mut self) {
    98|       |        // Safety: LLVMContextDispose is safe to call with a valid LLVMContextRef.
@@ -3356,19 +3356,19 @@ _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7contextNtB2_11LLVMContext3new:
    28|       |        }
    29|      1|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm7contextNtB2_11LLVMContext6as_raw:
-   31|    725|    pub(crate) fn as_raw(&self) -> LLVMContextRef {
-   32|    725|        assert!(!self.0.is_null(), "LLVMContext contains null pointer");
-   33|    725|        self.0
-   34|    725|    }
+   31|    723|    pub(crate) fn as_raw(&self) -> LLVMContextRef {
+   32|    723|        assert!(!self.0.is_null(), "LLVMContext contains null pointer");
+   33|    723|        self.0
+   34|    723|    }
 
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm8functionNtB2_16LLVMFunctionType6as_raw:
-   21|  1.82k|    pub(crate) fn as_raw(&self) -> LLVMTypeRef {
-   22|  1.82k|        self.0.as_raw()
-   23|  1.82k|    }
+   21|  1.81k|    pub(crate) fn as_raw(&self) -> LLVMTypeRef {
+   22|  1.81k|        self.0.as_raw()
+   23|  1.81k|    }
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm8functionNtB2_16LLVMFunctionType8from_raw:
-   16|  1.82k|    pub(crate) fn from_raw(raw: LLVMTypeRef) -> Self {
-   17|  1.82k|        Self(LLVMType::from_raw(raw))
-   18|  1.82k|    }
+   16|  1.81k|    pub(crate) fn from_raw(raw: LLVMTypeRef) -> Self {
+   17|  1.81k|        Self(LLVMType::from_raw(raw))
+   18|  1.81k|    }
 _RNvMs_NtCsbiT0WZozoqk_11rustcc_llvm8functionNtB4_17LLVMFunctionValue27append_existing_basic_block:
    46|  67.8k|    pub fn append_existing_basic_block(&self, basic_block: LLVMBasicBlock) {
    47|       |        // Safety: LLVMAppendExistingBasicBlock is safe to call with valid parameters.
@@ -3383,12 +3383,12 @@ _RNvMs_NtCsbiT0WZozoqk_11rustcc_llvm8functionNtB4_17LLVMFunctionValue8from_raw:
    38|  18.7k|        Self(LLVMValue::from_raw(raw))
    39|  18.7k|    }
 _RNvNtCsbiT0WZozoqk_11rustcc_llvm8function13function_type:
-   69|  1.82k|pub fn function_type(return_type: LLVMType) -> LLVMFunctionType {
+   69|  1.81k|pub fn function_type(return_type: LLVMType) -> LLVMFunctionType {
    70|       |    // SAFETY: The caller must ensure that `return_type` is a valid LLVM type.
-   71|  1.82k|    LLVMFunctionType::from_raw(unsafe {
-   72|  1.82k|        crate::ffi::LLVMFunctionType(return_type.as_raw(), ptr::null_mut(), 0, 0)
+   71|  1.81k|    LLVMFunctionType::from_raw(unsafe {
+   72|  1.81k|        crate::ffi::LLVMFunctionType(return_type.as_raw(), ptr::null_mut(), 0, 0)
    73|       |    })
-   74|  1.82k|}
+   74|  1.81k|}
 
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm11instructionNtB2_15LLVMInstruction8from_raw:
     8|    145|    pub(crate) fn from_raw(value: LLVMValueRef) -> Self {
@@ -3407,34 +3407,34 @@ _RINvCsbiT0WZozoqk_11rustcc_llvm10to_cstringReEB2_:
    27|   142k|}
 
 _RINvMNtCsbiT0WZozoqk_11rustcc_llvm6moduleNtB3_10LLVMModule12add_functionReECsiE0vAjFaDkM_14rustcc_codegen:
-   31|  1.82k|    pub fn add_function<'a, S: Into<&'a str>>(
-   32|  1.82k|        &self,
-   33|  1.82k|        name: S,
-   34|  1.82k|        function_type: LLVMFunctionType,
-   35|  1.82k|    ) -> LLVMFunctionValue {
-   36|  1.82k|        let name = to_cstring(name.into());
+   31|  1.81k|    pub fn add_function<'a, S: Into<&'a str>>(
+   32|  1.81k|        &self,
+   33|  1.81k|        name: S,
+   34|  1.81k|        function_type: LLVMFunctionType,
+   35|  1.81k|    ) -> LLVMFunctionValue {
+   36|  1.81k|        let name = to_cstring(name.into());
    37|       |        // Safety: LLVMAddFunction is safe to call with valid parameters.
-   38|  1.82k|        LLVMFunctionValue::from_raw(unsafe {
-   39|  1.82k|            LLVMAddFunction(self.0, name.as_ptr(), function_type.as_raw())
+   38|  1.81k|        LLVMFunctionValue::from_raw(unsafe {
+   39|  1.81k|            LLVMAddFunction(self.0, name.as_ptr(), function_type.as_raw())
    40|       |        })
-   41|  1.82k|    }
+   41|  1.81k|    }
 _RINvMNtCsbiT0WZozoqk_11rustcc_llvm6moduleNtB3_10LLVMModule14new_in_contextReECsiE0vAjFaDkM_14rustcc_codegen:
-   18|    724|    pub fn new_in_context<'a, S: Into<&'a str>>(name: S, context: &LLVMContext) -> Option<Self> {
-   19|    724|        let name = to_cstring(name.into());
+   18|    722|    pub fn new_in_context<'a, S: Into<&'a str>>(name: S, context: &LLVMContext) -> Option<Self> {
+   19|    722|        let name = to_cstring(name.into());
    20|       |        // Safety: LLVMModuleCreateWithNameInContext is safe to call with valid
    21|       |        // parameters.
-   22|    724|        let module = unsafe { LLVMModuleCreateWithNameInContext(name.as_ptr(), context.as_raw()) };
-   23|    724|        if module.is_null() {
+   22|    722|        let module = unsafe { LLVMModuleCreateWithNameInContext(name.as_ptr(), context.as_raw()) };
+   23|    722|        if module.is_null() {
    24|      0|            None
    25|       |        } else {
-   26|    724|            Some(Self(module))
+   26|    722|            Some(Self(module))
    27|       |        }
-   28|    724|    }
+   28|    722|    }
 _RNvXs_NtCsbiT0WZozoqk_11rustcc_llvm6moduleNtB4_10LLVMModuleNtNtNtCs6SNw0SRvItZ_4core3ops4drop4Drop4drop:
-   59|    724|    fn drop(&mut self) {
+   59|    722|    fn drop(&mut self) {
    60|       |        // Safety: LLVMDisposeModule is safe to call with a valid LLVMModuleRef.
-   61|    724|        unsafe { LLVMDisposeModule(self.0) };
-   62|    724|    }
+   61|    722|        unsafe { LLVMDisposeModule(self.0) };
+   62|    722|    }
 
 _RNvMNtCsbiT0WZozoqk_11rustcc_llvm3phiNtB2_7LLVMPhi12add_incoming:
    23|  16.9k|    pub fn add_incoming(&self, values: &[LLVMValue], blocks: &[LLVMBasicBlock]) {
@@ -3640,8 +3640,8 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser16parse_block_item:
   217|       |        #[expect(clippy::single_match_else)]
   218|  30.5k|        match self.peek_next().map(|token| &token.kind) {
   219|       |            Some(TokenKind::KeywordInt) => {
-  220|  8.18k|                let declaration = self.parse_declaration()?;
-  221|  6.84k|                Some(BlockItem::Declaration(declaration))
+  220|  8.17k|                let declaration = self.parse_declaration()?;
+  221|  6.83k|                Some(BlockItem::Declaration(declaration))
   222|       |            }
   223|       |            _ => {
   224|  22.3k|                let statement = self.parse_statement()?;
@@ -3653,12 +3653,12 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser16parse_expression:
   410|  70.9k|    fn parse_expression(&self, minimum_precedence: u8) -> Option<Expression<'a>> {
   411|  70.9k|        let depth = self.expression_depth.get() + 1;
   412|  70.9k|        if depth > MAX_EXPRESSION_DEPTH {
-  413|     47|            self.diagnostic(
-  414|     47|                DiagnosticId::ExpressionNestingLimitReached,
-  415|     47|                self.current_token_source_range(),
+  413|     46|            self.diagnostic(
+  414|     46|                DiagnosticId::ExpressionNestingLimitReached,
+  415|     46|                self.current_token_source_range(),
   416|       |                "expression nesting limit reached",
   417|       |            );
-  418|     47|            return None;
+  418|     46|            return None;
   419|  70.8k|        }
   420|  70.8k|        self.expression_depth.set(depth);
   421|       |
@@ -3668,10 +3668,10 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser16parse_expression:
   425|  70.8k|        result
   426|  70.9k|    }
 _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser17parse_declaration:
-  230|  8.18k|    fn parse_declaration(&self) -> Option<Declaration<'a>> {
+  230|  8.17k|    fn parse_declaration(&self) -> Option<Declaration<'a>> {
   231|       |        // First we must parse the type specifier
   232|       |        // TODO: Currently we only support 'int' type specifier
-  233|  8.18k|        let Some(type_token) = self.expect(&TokenKind::KeywordInt) else {
+  233|  8.17k|        let Some(type_token) = self.expect(&TokenKind::KeywordInt) else {
   234|      0|            self.diagnostic(
   235|      0|                DiagnosticId::ExpectedTypeSpecifier,
   236|      0|                self.current_token_source_range(),
@@ -3681,7 +3681,7 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser17parse_declaration:
   240|       |        };
   241|       |
   242|       |        // Now parse the name
-  243|  8.18k|        let Some(name_token) = self.consume_next() else {
+  243|  8.17k|        let Some(name_token) = self.consume_next() else {
   244|      7|            self.diagnostic(
   245|      7|                DiagnosticId::ExpectedDeclarationName,
   246|      7|                self.current_token_source_range(),
@@ -3690,32 +3690,32 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser17parse_declaration:
   249|      7|            return None;
   250|       |        };
   251|       |
-  252|  8.18k|        let name = name_token
-  253|  8.18k|            .range
-  254|  8.18k|            .source_text()
-  255|  8.18k|            .map(ToString::to_string)
-  256|  8.18k|            .unwrap_or_default();
-  257|  8.18k|        if !name_token.is_identifier() || name.is_empty() {
+  252|  8.16k|        let name = name_token
+  253|  8.16k|            .range
+  254|  8.16k|            .source_text()
+  255|  8.16k|            .map(ToString::to_string)
+  256|  8.16k|            .unwrap_or_default();
+  257|  8.16k|        if !name_token.is_identifier() || name.is_empty() {
   258|    300|            self.diagnostic(
   259|    300|                DiagnosticId::ExpectedDeclarationName,
   260|    300|                self.current_token_source_range(),
   261|       |                "expected declaration name",
   262|       |            );
   263|    300|            return None;
-  264|  7.88k|        }
+  264|  7.86k|        }
   265|       |
   266|       |        // Register the declaration in the symbol table and check for duplicates
-  267|  7.88k|        let decl_range = SourceRange {
-  268|  7.88k|            begin: type_token.range.begin,
-  269|  7.88k|            end: name_token.range.end,
-  270|  7.88k|        };
-  271|  7.88k|        let symbol_info = SymbolInfo {
-  272|  7.88k|            declaration_range: decl_range,
-  273|  7.88k|        };
-  274|  7.88k|        if let Some(previous) = self
-  275|  7.88k|            .symbol_table
-  276|  7.88k|            .borrow_mut()
-  277|  7.88k|            .insert(name.clone(), symbol_info)
+  267|  7.86k|        let decl_range = SourceRange {
+  268|  7.86k|            begin: type_token.range.begin,
+  269|  7.86k|            end: name_token.range.end,
+  270|  7.86k|        };
+  271|  7.86k|        let symbol_info = SymbolInfo {
+  272|  7.86k|            declaration_range: decl_range,
+  273|  7.86k|        };
+  274|  7.86k|        if let Some(previous) = self
+  275|  7.86k|            .symbol_table
+  276|  7.86k|            .borrow_mut()
+  277|  7.86k|            .insert(name.clone(), symbol_info)
   278|    698|        {
   279|    698|            let mut diag = self.diagnostic(
   280|    698|                DiagnosticId::VariableAlreadyDeclared,
@@ -3723,22 +3723,22 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser17parse_declaration:
   282|    698|                format!("variable '{name}' was already declared"),
   283|    698|            );
   284|    698|            diag.add_note(previous.declaration_range, "previously declared here");
-  285|  7.18k|        }
+  285|  7.17k|        }
   286|       |
   287|       |        // Now we need either a semicolon or an assignment
-  288|  7.88k|        if let Some(semicolon_token) = self.peek_next()
-  289|  7.76k|            && semicolon_token.kind == TokenKind::Semicolon
+  288|  7.86k|        if let Some(semicolon_token) = self.peek_next()
+  289|  7.75k|            && semicolon_token.kind == TokenKind::Semicolon
   290|       |        {
-  291|  3.81k|            self.consume();
+  291|  3.80k|            self.consume();
   292|       |
-  293|  3.81k|            return Some(Declaration::new(
-  294|  3.81k|                name,
-  295|  3.81k|                None,
-  296|  3.81k|                SourceRange {
-  297|  3.81k|                    begin: type_token.range.begin,
-  298|  3.81k|                    end: semicolon_token.range.end,
-  299|  3.81k|                },
-  300|  3.81k|            ));
+  293|  3.80k|            return Some(Declaration::new(
+  294|  3.80k|                name,
+  295|  3.80k|                None,
+  296|  3.80k|                SourceRange {
+  297|  3.80k|                    begin: type_token.range.begin,
+  298|  3.80k|                    end: semicolon_token.range.end,
+  299|  3.80k|                },
+  300|  3.80k|            ));
   301|  4.06k|        } else if let Some(token) = self.peek_next()
   302|  3.94k|            && token.kind == TokenKind::Equals
   303|       |        {
@@ -3761,22 +3761,22 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser17parse_declaration:
   320|       |            };
   321|       |
   322|  3.02k|            return Some(Declaration::new(name, Some(initializer), range));
-  323|    835|        }
+  323|    834|        }
   324|       |
-  325|    835|        self.diagnostic(
-  326|    835|            DiagnosticId::InvalidDeclaration,
-  327|    835|            self.current_token_source_range(),
+  325|    834|        self.diagnostic(
+  326|    834|            DiagnosticId::InvalidDeclaration,
+  327|    834|            self.current_token_source_range(),
   328|       |            "invalid declaration. Expected semicolon or initializer",
   329|       |        );
   330|       |
-  331|    835|        None
-  332|  8.18k|    }
+  331|    834|        None
+  332|  8.17k|    }
 _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser20parse_null_statement:
-  402|  5.45k|    fn parse_null_statement(&self) -> Statement<'a> {
-  403|  5.45k|        let semicolon_token = self.expect(&TokenKind::Semicolon);
+  402|  5.43k|    fn parse_null_statement(&self) -> Statement<'a> {
+  403|  5.43k|        let semicolon_token = self.expect(&TokenKind::Semicolon);
   404|       |
-  405|  5.45k|        Statement::new_null(semicolon_token.map_or_else(SourceRange::invalid, |token| token.range))
-  406|  5.45k|    }
+  405|  5.43k|        Statement::new_null(semicolon_token.map_or_else(SourceRange::invalid, |token| token.range))
+  406|  5.43k|    }
 _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser21parse_integer_literal:
   567|  37.7k|    fn parse_integer_literal(&self) -> Option<Expression<'a>> {
   568|  37.7k|        let token = self.consume_next()?;
@@ -3948,12 +3948,12 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser25parse_function_definition:
   157|       |        // TODO: Now we would parse the function parameters, but for now just
   158|       |        // skip them We currently require a void parameter
   159|  13.4k|        if self.expect(&TokenKind::KeywordVoid).is_none() {
-  160|  11.3k|            self.diagnostic(
-  161|  11.3k|                DiagnosticId::ExpectedVoidInParameterList,
-  162|  11.3k|                self.current_token_source_range(),
-  163|  11.3k|                "expected 'void' keyword for parameter list",
-  164|  11.3k|            );
-  165|  11.3k|        }
+  160|  11.4k|            self.diagnostic(
+  161|  11.4k|                DiagnosticId::ExpectedVoidInParameterList,
+  162|  11.4k|                self.current_token_source_range(),
+  163|  11.4k|                "expected 'void' keyword for parameter list",
+  164|  11.4k|            );
+  165|  11.4k|        }
   166|       |
   167|       |        // Require a closing parenthesis
   168|  13.4k|        if self.expect(&TokenKind::RightParenthesis).is_none() {
@@ -3966,12 +3966,12 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser25parse_function_definition:
   175|       |
   176|       |        // Require an open brace
   177|  13.4k|        if self.expect(&TokenKind::LeftBrace).is_none() {
-  178|  11.2k|            self.diagnostic(
-  179|  11.2k|                DiagnosticId::ExpectedLeftBrace,
-  180|  11.2k|                self.current_token_source_range(),
-  181|  11.2k|                "expected '{'",
-  182|  11.2k|            );
-  183|  11.2k|        }
+  178|  11.3k|            self.diagnostic(
+  179|  11.3k|                DiagnosticId::ExpectedLeftBrace,
+  180|  11.3k|                self.current_token_source_range(),
+  181|  11.3k|                "expected '{'",
+  182|  11.3k|            );
+  183|  11.3k|        }
   184|       |
   185|       |        // Enter a new scope for the function body
   186|  13.4k|        self.symbol_table.borrow_mut().push_scope();
@@ -3983,8 +3983,8 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser25parse_function_definition:
   192|       |        {
   193|  30.5k|            let block_item = self.parse_block_item();
   194|  30.5k|            if let Some(item) = block_item {
-  195|  20.2k|                body.push(item);
-  196|  20.2k|            } else {
+  195|  20.1k|                body.push(item);
+  196|  20.1k|            } else {
   197|  10.3k|                break;
   198|       |            }
   199|       |        }
@@ -4004,11 +4004,11 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser25parse_function_definition:
   213|  13.4k|        Some(FunctionDefinition { name, body })
   214|  13.4k|    }
 _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser26current_token_source_range:
-   71|  91.2k|    fn current_token_source_range(&self) -> SourceRange<'a> {
-   72|  91.2k|        self.peek_next()
-   73|  91.2k|            .map(|token| token.range)
-   74|  91.2k|            .unwrap_or_default()
-   75|  91.2k|    }
+   71|  91.4k|    fn current_token_source_range(&self) -> SourceRange<'a> {
+   72|  91.4k|        self.peek_next()
+   73|  91.4k|            .map(|token| token.range)
+   74|  91.4k|            .unwrap_or_default()
+   75|  91.4k|    }
 _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser28parse_parenthesis_expression:
   609|  12.5k|    fn parse_parenthesis_expression(&self) -> Option<Expression<'a>> {
   610|       |        // Opening parenthesis
@@ -4065,18 +4065,18 @@ _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser6expect:
    94|       |        {
    95|  43.5k|            self.consume();
    96|  43.5k|            return Some(token);
-   97|  78.7k|        }
+   97|  78.8k|        }
    98|       |
-   99|  78.7k|        None
+   99|  78.8k|        None
   100|   122k|    }
 _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser7consume:
-   81|   208k|    fn consume(&self) {
-   82|   208k|        self.index.set(self.index.get() + 1);
-   83|   208k|    }
+   81|   207k|    fn consume(&self) {
+   82|   207k|        self.index.set(self.index.get() + 1);
+   83|   207k|    }
 _RNvMCseUk5IIw60Cm_13rustcc_parserNtB2_6Parser9peek_next:
-   77|   760k|    fn peek_next(&self) -> Option<&Token<'a>> {
-   78|   760k|        self.tokens.get(self.index.get())
-   79|   760k|    }
+   77|   761k|    fn peek_next(&self) -> Option<&Token<'a>> {
+   78|   761k|        self.tokens.get(self.index.get())
+   79|   761k|    }
 _RINvMCseUk5IIw60Cm_13rustcc_parserNtB3_6Parser10diagnosticNtNtCshDtJu3Ru83O_5alloc6string6StringNtNtCs1YLgngGn3zl_13rustcc_source12source_range11SourceRangeEB3_:
    56|  12.7k|    fn diagnostic<S: Into<String>, R: Into<SourceRange<'a>>>(
    57|  12.7k|        &self,
@@ -4089,16 +4089,16 @@ _RINvMCseUk5IIw60Cm_13rustcc_parserNtB3_6Parser10diagnosticNtNtCshDtJu3Ru83O_5al
    64|  12.7k|        DiagnosticBuilder::new(self.diagnostic_engine.clone(), diagnostic)
    65|  12.7k|    }
 _RINvMCseUk5IIw60Cm_13rustcc_parserNtB3_6Parser10diagnosticReNtNtCs1YLgngGn3zl_13rustcc_source12source_range11SourceRangeEB3_:
-   56|  99.7k|    fn diagnostic<S: Into<String>, R: Into<SourceRange<'a>>>(
-   57|  99.7k|        &self,
-   58|  99.7k|        id: DiagnosticId,
-   59|  99.7k|        source_range: R,
-   60|  99.7k|        message: S,
-   61|  99.7k|    ) -> DiagnosticBuilder<'a> {
-   62|  99.7k|        let diagnostic = Diagnostic::new(id, source_range, message);
+   56|  99.8k|    fn diagnostic<S: Into<String>, R: Into<SourceRange<'a>>>(
+   57|  99.8k|        &self,
+   58|  99.8k|        id: DiagnosticId,
+   59|  99.8k|        source_range: R,
+   60|  99.8k|        message: S,
+   61|  99.8k|    ) -> DiagnosticBuilder<'a> {
+   62|  99.8k|        let diagnostic = Diagnostic::new(id, source_range, message);
    63|       |
-   64|  99.7k|        DiagnosticBuilder::new(self.diagnostic_engine.clone(), diagnostic)
-   65|  99.7k|    }
+   64|  99.8k|        DiagnosticBuilder::new(self.diagnostic_engine.clone(), diagnostic)
+   65|  99.8k|    }
 _RINvMCseUk5IIw60Cm_13rustcc_parserNtB3_6Parser10diagnosticReNtNtCs1YLgngGn3zl_13rustcc_source15source_location14SourceLocationEB3_:
    56|    317|    fn diagnostic<S: Into<String>, R: Into<SourceRange<'a>>>(
    57|    317|        &self,
@@ -4120,14 +4120,14 @@ _RNvMNtCseUk5IIw60Cm_13rustcc_parser12symbol_tableNtB2_11SymbolTable3new:
    23|  2.25k|        Self { scopes: Vec::new() }
    24|  2.25k|    }
 _RNvMNtCseUk5IIw60Cm_13rustcc_parser12symbol_tableNtB2_11SymbolTable6insert:
-   42|  7.88k|    pub fn insert(&mut self, name: String, info: SymbolInfo<'a>) -> Option<SymbolInfo<'a>> {
-   43|  7.88k|        let scope = self.scopes.last_mut().expect("no active scope");
-   44|  7.88k|        if let Some(existing) = scope.get(&name) {
+   42|  7.86k|    pub fn insert(&mut self, name: String, info: SymbolInfo<'a>) -> Option<SymbolInfo<'a>> {
+   43|  7.86k|        let scope = self.scopes.last_mut().expect("no active scope");
+   44|  7.86k|        if let Some(existing) = scope.get(&name) {
    45|    698|            return Some(*existing);
-   46|  7.18k|        }
-   47|  7.18k|        scope.insert(name, info);
-   48|  7.18k|        None
-   49|  7.88k|    }
+   46|  7.17k|        }
+   47|  7.17k|        scope.insert(name, info);
+   48|  7.17k|        None
+   49|  7.86k|    }
 _RNvMNtCseUk5IIw60Cm_13rustcc_parser12symbol_tableNtB2_11SymbolTable6lookup:
    53|  11.7k|    pub fn lookup(&self, name: &str) -> Option<&SymbolInfo<'a>> {
    54|  11.7k|        for scope in self.scopes.iter().rev() {
@@ -4241,10 +4241,10 @@ _RNvMs0_NtCs1YLgngGn3zl_13rustcc_source14source_managerNtB5_20VirtualSourceManag
    82|  2.25k|    }
 
 _RNvMNtCs1YLgngGn3zl_13rustcc_source12source_rangeNtB2_11SourceRange11source_text:
-  234|  57.3k|    pub fn source_text(&self) -> Option<&'a str> {
-  235|  57.3k|        let source_file = self.begin.source_file?;
+  234|  57.4k|    pub fn source_text(&self) -> Option<&'a str> {
+  235|  57.4k|        let source_file = self.begin.source_file?;
   236|       |
-  237|  57.3k|        if self.begin == self.end {
+  237|  57.4k|        if self.begin == self.end {
   238|  25.4k|            let character = &source_file.content[self.begin.index..].chars().next()?;
   239|  25.4k|            let end_index = self.begin.index + character.len_utf8();
   240|       |
@@ -4252,7 +4252,7 @@ _RNvMNtCs1YLgngGn3zl_13rustcc_source12source_rangeNtB2_11SourceRange11source_tex
   242|  31.9k|        }
   243|       |
   244|  31.9k|        source_file.content.get(self.begin.index..=self.end.index)
-  245|  57.3k|    }
+  245|  57.4k|    }
 _RNvMNtCs1YLgngGn3zl_13rustcc_source12source_rangeNtB2_11SourceRange13from_location:
   138|   119k|    pub const fn from_location(location: SourceLocation<'a>) -> Self {
   139|   119k|        Self {
@@ -4317,11 +4317,11 @@ _RNvXs_NtCs1YLgngGn3zl_13rustcc_source12source_rangeNtB4_11SourceRangeNtNtCs6SNw
   251|  6.61k|    }
 
 _RNCNvNvCsfqDCOlkMcCO_12fuzz_compile1__19___libfuzzer_sys_run0B5_:
-   60|    723|    CODEGEN.with(|slot| {
-   61|    723|        let mut codegen = slot.borrow_mut();
+   60|    721|    CODEGEN.with(|slot| {
+   61|    721|        let mut codegen = slot.borrow_mut();
    62|       |        // Create a fresh module inside the existing context
-   63|    723|        let _ = codegen.reset_module(INPUT_FILE);
+   63|    721|        let _ = codegen.reset_module(INPUT_FILE);
    64|       |
-   65|    723|        assert!(codegen.codegen(&translation_unit));
-   66|    723|    });
+   65|    721|        assert!(codegen.codegen(&translation_unit));
+   66|    721|    });
 
